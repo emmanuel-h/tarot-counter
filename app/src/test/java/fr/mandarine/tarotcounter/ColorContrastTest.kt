@@ -2,6 +2,7 @@ package fr.mandarine.tarotcounter
 
 import androidx.compose.ui.graphics.Color
 import fr.mandarine.tarotcounter.ui.theme.contrastRatio
+import fr.mandarine.tarotcounter.ui.theme.linearize
 import fr.mandarine.tarotcounter.ui.theme.relativeLuminance
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -56,6 +57,12 @@ class ColorContrastTest {
         // #0B0B0B: channel 11/255 ≈ 0.0431, just above 0.04045, so it must go
         // through the power curve (≈ 0.003347), not the linear branch (≈ 0.003339).
         assertEquals(0.003347, relativeLuminance(Color(0xFF0B0B0B)), 0.000002)
+    }
+
+    @Test
+    fun `channel exactly at the threshold uses the linear branch`() {
+        // Both formulas almost agree here, so the comparison must be exact (delta 0).
+        assertEquals(0.04045f / 12.92, linearize(0.04045f), 0.0)
     }
 
     // ── contrastRatio ─────────────────────────────────────────────────────────

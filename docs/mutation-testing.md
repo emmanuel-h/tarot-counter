@@ -12,7 +12,7 @@ A high mutation score means the tests would catch real bugs introduced into the 
 
 ## Tool: PIT (Pitest)
 
-We use [PIT](https://pitest.org) version **1.17.3**, invoked directly as a `JavaExec` Gradle task.
+We use [PIT](https://pitest.org) (version: `pitest` in `gradle/libs.versions.toml`), invoked directly as a `JavaExec` Gradle task.
 
 > **Why not the `info.solidsoft.pitest` Gradle plugin?**
 > Under AGP 9.x, the plugin's `PitestPluginExtension` is registered inside the plugin's own
@@ -36,15 +36,14 @@ The task compiles the debug variant first (`compileDebugKotlin`), then runs PIT 
 
 ## Quality gate
 
-The build **fails** if the mutation score drops below **80 %**.
+The build **fails** if a single mutant is not killed (`--maxSurviving 0`), including mutants
+in code no test covers.
 
-This threshold is intentional: it does not require 100 % (some mutants are semantically
-equivalent or untestable), but it is high enough to prevent test suites that rubber-stamp
-anything without actually asserting behaviour.
+- A mutant survives in our code → write a test, or simplify the code if the mutated part is useless.
+- A class cannot run on the JVM (Compose screen, Android I/O…) → add it to `--excludedClasses`
+  in `app/build.gradle.kts` with a comment explaining why.
 
-If you need to temporarily lower the gate while bootstrapping coverage for a new module, lower
-`--mutationThreshold` in `app/build.gradle.kts`, add a comment explaining why, and raise it back
-once the tests are written.
+We don't use `--mutationThreshold 100`: PIT rounds the score, so 605 killed out of 606 would pass.
 
 ## What is analysed
 
@@ -61,6 +60,21 @@ Only our own production code is mutated:
   - Material theme declarations (`ui.theme.*`) — pure style constants, no logic
   - Auto-generated `R` and `BuildConfig` classes
   - Test files themselves (`*Test`, `FakeGameStorage`)
+
+## Compiler-generated code
+
+Kotlin adds code we never wrote, and PIT mutates it too. No test can kill those mutants, so
+the `:pitest-kotlin-filter` module (a small PIT plugin, never shipped in the app) drops them:
+
+| Dropped | Why it cannot be killed |
+|---|---|
+| Removed null / overflow checks (`Intrinsics.checkNotNull…`, `throwOnFailure`, `throwCountOverflow`…) | They only act on impossible values |
+| The state machine of `suspend` lambdas (`COROUTINE_SUSPENDED`, `return Unit`) | Generated around our calls; the result is unused |
+| `return emptyList()` → `return Collections.emptyList()` | Same value |
+| Bodies of inlined library functions (`count {}`, `any {}`…) | Library code; our own `{ … }` lambda is still mutated |
+
+This keeps classes such as `GameViewModel` and `GameModelsKt` under test instead of excluding
+them completely. Before widening a rule, check that it drops no mutant that was killed.
 
 ## Reading the HTML report
 
@@ -81,5 +95,5 @@ When PIT reports a surviving mutant:
 ## Integration with the implement-issue workflow
 
 The `/implement-issue` skill runs `./gradlew pitest` as a validation step after the regular
-unit tests pass. If the mutation score drops below 80 %, the implementation is not complete —
+unit tests pass. If any mutant survives, the implementation is not complete —
 additional tests must be written to cover the gaps before the PR can be opened.

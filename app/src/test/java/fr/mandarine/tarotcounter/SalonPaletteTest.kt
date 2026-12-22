@@ -7,6 +7,8 @@ import fr.mandarine.tarotcounter.ui.theme.DarkTarotColors
 import fr.mandarine.tarotcounter.ui.theme.LightColorScheme
 import fr.mandarine.tarotcounter.ui.theme.LightTarotColors
 import fr.mandarine.tarotcounter.ui.theme.MIN_TEXT_CONTRAST
+import fr.mandarine.tarotcounter.ui.theme.NightBrass
+import fr.mandarine.tarotcounter.ui.theme.SalonBrass
 import fr.mandarine.tarotcounter.ui.theme.TarotColors
 import fr.mandarine.tarotcounter.ui.theme.contrastRatio
 import org.junit.Assert.assertEquals
@@ -106,6 +108,12 @@ class SalonPaletteTest {
     fun `positive and negative differ from each other in both themes`() {
         assertNotEquals(LightTarotColors.positive, LightTarotColors.negative)
         assertNotEquals(DarkTarotColors.positive, DarkTarotColors.negative)
+    }
+
+    @Test
+    fun `each theme uses its own brass for ornaments`() {
+        assertEquals(SalonBrass, LightTarotColors.brass)
+        assertEquals(NightBrass, DarkTarotColors.brass)
     }
 
     // ── Player tones ──────────────────────────────────────────────────────────

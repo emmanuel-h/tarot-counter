@@ -251,4 +251,36 @@ class AppLocaleTest {
         assertEquals("Attaquant (0-91)", strings.attackerPointsLabel)
         assertEquals("Défenseurs (0-91)", strings.defenderPointsLabel)
     }
+
+    // ── Strings built from values ─────────────────────────────────────────────
+
+    @Test
+    fun en_strings_with_values_are_formatted() {
+        val strings = appStrings(AppLocale.EN)
+        assertEquals("Dealer: Alice", strings.dealerLabel("Alice"))
+        assertEquals("Dealer: Alice · sits out", strings.dealerSitsOutChip("Alice"))
+        assertEquals("Alice sat out", strings.satOut("Alice"))
+        assertEquals("2 bouts · 45 pts", strings.boutsPoints(2, 45))
+        assertEquals(
+            "Too many trumps declared (25 / 22). Reduce your declarations.",
+            strings.atoutCountError(25, 22)
+        )
+    }
+
+    @Test
+    fun fr_strings_with_values_are_formatted() {
+        val strings = appStrings(AppLocale.FR)
+        assertEquals("Donneur : Alice", strings.dealerLabel("Alice"))
+        assertEquals("Donneur : Alice · ne joue pas", strings.dealerSitsOutChip("Alice"))
+        assertEquals("Alice ne jouait pas", strings.satOut("Alice"))
+        assertEquals("2 bouts · 45 pts", strings.boutsPoints(2, 45))
+        assertEquals(
+            "Trop d'atouts déclarés (25 / 22). Réduisez vos déclarations.",
+            strings.atoutCountError(25, 22)
+        )
+        assertEquals(
+            "Courbe du score cumulé de chaque joueur sur 8 manches",
+            strings.scoreChartDescription(8)
+        )
+    }
 }

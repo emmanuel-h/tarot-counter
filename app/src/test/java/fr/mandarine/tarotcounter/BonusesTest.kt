@@ -50,6 +50,7 @@ class BonusesTest {
         assertEquals(setOf("Alice"), d.simple)
         assertEquals(setOf("Bob"), d.double)
         assertTrue(d.triple.isEmpty())
+        assertEquals(setOf("Chloé"), d.withLevel("Chloé", PoigneeLevel.TRIPLE).triple)
     }
 
     @Test

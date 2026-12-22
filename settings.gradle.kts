@@ -24,3 +24,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "Tarot Counter"
 include(":app")
+// PIT plugin used by the `pitest` task; build tooling, not part of the app.
+include(":pitest-kotlin-filter")

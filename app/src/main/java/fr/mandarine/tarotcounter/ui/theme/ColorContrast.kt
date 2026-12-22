@@ -21,7 +21,8 @@ const val MIN_TEXT_CONTRAST = 4.5
  * the light emitted. This undoes that encoding. Very dark values use a straight
  * line; the rest follow a 2.4 power curve.
  */
-private fun linearize(channel: Float): Double =
+// `internal` (not private) so the exact threshold can be unit-tested.
+internal fun linearize(channel: Float): Double =
     if (channel <= 0.04045f) channel / 12.92
     else ((channel + 0.055) / 1.055).pow(2.4)
 

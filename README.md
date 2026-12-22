@@ -218,7 +218,7 @@ manual retrace instructions, and where to view crash reports in Play Console.
 # Instrumented tests (requires connected device or emulator)
 ./gradlew connectedAndroidTest
 
-# Mutation tests (PIT) — report: app/build/reports/pitest/index.html
+# Mutation tests (PIT), every mutant must be killed — report: app/build/reports/pitest/index.html
 ./gradlew pitest
 
 # Lint
@@ -270,6 +270,7 @@ TarotCounter/
 │   │   ├── test/           # Unit tests (JVM)
 │   │   └── androidTest/    # Instrumented tests (device/emulator)
 │   └── build.gradle.kts
+├── pitest-kotlin-filter/   # PIT plugin: ignores compiler-generated code (build tooling, not in the app)
 ├── store/                  # Play Store screenshots (phone: en/fr × light/dark, raw and captioned; 7"/10" tablet: fr) and feature graphics
 ├── tools/
 │   ├── icon/               # generate_icons.py: raster icons from the vector drawables

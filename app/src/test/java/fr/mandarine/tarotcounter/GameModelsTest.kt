@@ -381,6 +381,20 @@ class GameModelsTest {
         assertEquals(emptyList<String>(), d.effectivePoignees)
     }
 
+    @Test
+    fun `RoundDetails keeps every poignee declaration`() {
+        val d = RoundDetails(
+            bouts = 2, points = 50, partnerName = null, petitAuBout = null,
+            triplePoignee = "Dave",
+            poignees = listOf("Alice"), doublePoignees = listOf("Bob"),
+            triplePoignees = listOf("Charlie"), chelem = Chelem.NONE
+        )
+        assertEquals("Dave", d.triplePoignee)
+        assertEquals(listOf("Alice"), d.poignees)
+        assertEquals(listOf("Bob"), d.doublePoignees)
+        assertEquals(listOf("Charlie"), d.triplePoignees)
+    }
+
     // ── applyBonuses — multi-player poignée (issue #149) ─────────────────────
 
     @Test

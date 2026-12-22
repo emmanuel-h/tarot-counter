@@ -39,6 +39,8 @@ class HomeLogicTest {
             round(3, mapOf("Alice" to -40, "Bob" to 80, "Chloé" to -40))
         )
         assertEquals(Leaders(listOf("Alice"), 60), currentLeaders(players, rounds))
+        // Read the property itself: equality above compares the field directly.
+        assertEquals(60, currentLeaders(players, rounds)?.score)
     }
 
     @Test

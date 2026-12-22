@@ -43,7 +43,7 @@ const val MAX_X_LABELS = 6
  * otherwise one every few rounds — always including the first and the last.
  */
 fun xAxisLabels(roundCount: Int): List<Int> {
-    if (roundCount <= 0) return emptyList()
+    // With 0 rounds, 1..0 is an empty range, so the list is empty too.
     if (roundCount <= MAX_X_LABELS) return (1..roundCount).toList()
     // ceil keeps the number of labels at or below MAX_X_LABELS.
     val step = ceil(roundCount / (MAX_X_LABELS - 1).toDouble()).toInt()

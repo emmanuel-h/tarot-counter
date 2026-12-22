@@ -110,6 +110,7 @@ class PlayerStatsTest {
         val chloe = s.of("Chloé").contracts
         assertEquals(ContractStats(taken = 1, won = 1), chloe[Contract.GARDE_SANS])
         assertEquals(ContractStats(taken = 1, won = 1), chloe[Contract.PRISE])
+        assertEquals(1, chloe.getValue(Contract.PRISE).taken)
         assertEquals(ContractStats(taken = 0, won = 0), chloe[Contract.GARDE])
         assertEquals(ContractStats(taken = 1, won = 0), s.of("Bob").contracts[Contract.PRISE])
         assertEquals(0, s.of("Bob").contracts.getValue(Contract.PRISE).successPercent)
