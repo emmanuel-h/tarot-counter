@@ -1,0 +1,57 @@
+# The app's quality gates, run on every push to main and every pull request
+# (Dependabot's included). The release bundle is a gate of its own: R8, resource
+# shrinking and the Compose compiler are not exercised by any debug build.
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: unit tests
+            task: testDebugUnitTest
+          - name: mutation score
+            task: pitest
+          - name: lint
+            task: lintDebug
+          - name: release bundle
+            task: bundleRelease lintVitalRelease
+    name: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up JDK
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+
+      - name: ./gradlew ${{ matrix.task }}
+        run: ./gradlew --no-daemon ${{ matrix.task }}
+
+      - name: Upload reports
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: reports-${{ strategy.job-index }}
+          path: app/build/reports/
+          retention-days: 7

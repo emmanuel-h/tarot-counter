@@ -17,3 +17,11 @@ updates:
           - "org.jetbrains.kotlinx*"
     labels:
       - "dependencies"
+
+  # Keep the actions used by .github/workflows/ up to date.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "dependencies"
