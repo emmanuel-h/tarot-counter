@@ -34,7 +34,13 @@ val hasSigningConfig = listOf(
 
 android {
     namespace = "fr.mandarine.tarotcounter"
-    compileSdk = 37
+    // Compose 1.13 refuses to build against anything older than 37.1. This only changes the
+    // SDK we compile with; targetSdk decides the runtime behaviour.
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "fr.mandarine.tarotcounter"
