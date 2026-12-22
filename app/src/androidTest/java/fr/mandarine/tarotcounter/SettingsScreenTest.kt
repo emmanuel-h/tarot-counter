@@ -1,5 +1,8 @@
 package fr.mandarine.tarotcounter
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.assertIsDisplayed
@@ -303,7 +306,9 @@ class SettingsScreenTest {
 
     @Test
     fun tapping_house_rule_options_reports_the_new_rules() {
-        var rules = ScoringRules.FFT
+        // Compose state, as in the app: a plain var would not recompose the screen, and the
+        // second tap would then start from the old rules.
+        var rules by mutableStateOf(ScoringRules.FFT)
         composeTestRule.setContent {
             TarotCounterTheme {
                 SettingsScreen(
