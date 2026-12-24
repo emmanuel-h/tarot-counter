@@ -22,7 +22,7 @@ lifecycleViewModelCompose = "2.11.0"
 # review-ktx adds Kotlin coroutine helpers (requestReview / launchReview) on top of "review".
 playReview = "2.0.2"
 # PIT mutation testing: used by the `pitest` task and by :pitest-kotlin-filter.
-pitest = "1.31.0"
+pitest = "1.31.1"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
